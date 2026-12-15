@@ -47,20 +47,20 @@ declare
 begin
   -- 1. Seed Users (only if empty)
   if not exists (select 1 from public.pos_users where username = 'admin') then
-    v_salt := encode(gen_random_bytes(16), 'hex');
+    v_salt := encode(extensions.gen_random_bytes(16), 'hex');
     insert into public.pos_users(name, username, email, role, pin_hash, pin_salt, is_active)
     values (
       'Owner Angkringan', 'admin', 'admin@angkringan6sks.id', 'ADMIN',
-      encode(digest(v_salt || ':123456', 'sha256'), 'hex'), v_salt, true
+      encode(extensions.digest(v_salt || ':123456', 'sha256'), 'hex'), v_salt, true
     );
   end if;
 
   if not exists (select 1 from public.pos_users where username = 'kasir') then
-    v_salt := encode(gen_random_bytes(16), 'hex');
+    v_salt := encode(extensions.gen_random_bytes(16), 'hex');
     insert into public.pos_users(name, username, email, role, pin_hash, pin_salt, is_active)
     values (
       'Kasir Sore', 'kasir', 'kasir@angkringan6sks.id', 'KASIR',
-      encode(digest(v_salt || ':111111', 'sha256'), 'hex'), v_salt, true
+      encode(extensions.digest(v_salt || ':111111', 'sha256'), 'hex'), v_salt, true
     );
   end if;
 

@@ -310,7 +310,7 @@ returns table (
 )
 language sql
 security definer
-set search_path = public
+set search_path = public, extensions
 as $$
   select id, name, username, email, role, is_active
   from public.pos_users
@@ -323,7 +323,7 @@ create or replace function public.verify_pos_pin(p_username text, p_pin text)
 returns jsonb
 language plpgsql
 security definer
-set search_path = public
+set search_path = public, extensions
 as $$
 declare
   v_user public.pos_users%rowtype;
@@ -398,7 +398,7 @@ create or replace function public.upsert_pos_user(
 returns jsonb
 language plpgsql
 security definer
-set search_path = public
+set search_path = public, extensions
 as $$
 declare
   v_salt text;
@@ -457,7 +457,7 @@ create or replace function public.handle_new_auth_user()
 returns trigger
 language plpgsql
 security definer
-set search_path = public
+set search_path = public, extensions
 as $$
 declare
   v_username text;
@@ -498,7 +498,7 @@ create or replace function public.get_cloud_table_stats()
 returns jsonb
 language plpgsql
 security definer
-set search_path = public
+set search_path = public, extensions
 as $$
 begin
   return jsonb_build_object(
@@ -682,20 +682,20 @@ declare
 begin
   -- 1. Seed Users (only if empty)
   if not exists (select 1 from public.pos_users where username = 'admin') then
-    v_salt := encode(gen_random_bytes(16), 'hex');
+    v_salt := encode(extensions.gen_random_bytes(16), 'hex');
     insert into public.pos_users(name, username, email, role, pin_hash, pin_salt, is_active)
     values (
       'Owner Angkringan', 'admin', 'admin@angkringan6sks.id', 'ADMIN',
-      encode(digest(v_salt || ':123456', 'sha256'), 'hex'), v_salt, true
+      encode(extensions.digest(v_salt || ':123456', 'sha256'), 'hex'), v_salt, true
     );
   end if;
 
   if not exists (select 1 from public.pos_users where username = 'kasir') then
-    v_salt := encode(gen_random_bytes(16), 'hex');
+    v_salt := encode(extensions.gen_random_bytes(16), 'hex');
     insert into public.pos_users(name, username, email, role, pin_hash, pin_salt, is_active)
     values (
       'Kasir Sore', 'kasir', 'kasir@angkringan6sks.id', 'KASIR',
-      encode(digest(v_salt || ':111111', 'sha256'), 'hex'), v_salt, true
+      encode(extensions.digest(v_salt || ':111111', 'sha256'), 'hex'), v_salt, true
     );
   end if;
 
