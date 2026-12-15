@@ -1,0 +1,72 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body {
+    background-color: #f8f1e7;
+    color: #30231d;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+.rustic-card {
+  @apply rounded-2xl border border-soft-border bg-white shadow-rustic;
+}
+
+.rustic-input {
+  @apply w-full rounded-xl border border-soft-border bg-white px-3.5 py-2.5 text-sm text-dark-coffee placeholder:text-muted-gray/70 focus:border-coffee-brown focus:outline-none focus:ring-2 focus:ring-caramel/25 transition;
+}
+
+.rustic-btn-primary {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl bg-dark-coffee px-4 py-2.5 text-sm font-semibold text-warm-cream shadow-sm hover:bg-coffee-brown active:scale-[0.99] disabled:opacity-50 disabled:pointer-events-none transition;
+}
+
+.rustic-btn-caramel {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl bg-caramel px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-coffee-brown active:scale-[0.99] disabled:opacity-50 disabled:pointer-events-none transition;
+}
+
+.rustic-btn-outline {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl border border-soft-border bg-white px-4 py-2.5 text-sm font-semibold text-dark-coffee hover:bg-warm-sand/60 active:scale-[0.99] disabled:opacity-50 disabled:pointer-events-none transition;
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #d5c4b0;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #a58f79;
+}
+
+/* Thermal receipt printing */
+@media print {
+  body * {
+    visibility: hidden !important;
+  }
+  #thermal-receipt-print-area,
+  #thermal-receipt-print-area * {
+    visibility: visible !important;
+  }
+  #thermal-receipt-print-area {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 80mm !important;
+    margin: 0 auto !important;
+    padding: 4mm !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-size: 11px !important;
+    line-height: 1.35 !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+}
